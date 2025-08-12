@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STARLINK SYSTEM BREACH - CLASSIFIED</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+```
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #000;
+        color: #00ff41;
+        font-family: 'Orbitron', 'Courier New', monospace;
+        overflow: hidden;
+        cursor: none;
+    }
+
+    /* Fondo Matrix Rain */
+    .matrix-rain {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+    }
+
+    /* Partículas flotantes */
+    .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+    }
+
+    .particle {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: #00ff41;
+        border-radius: 50%;
+        animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Efectos de luz */
+    .neon-glow {
+        text-shadow: 
+            0 0 5px #00ff41,
+            0 0 10px #00ff41,
+            0 0 15px #00ff41,
+            0 0 20px #00ff41;
+    }
+
+    .danger-glow {
+        text-shadow: 
+            0 0 5px #ff0040,
+            0 0 10px #ff0040,
+            0 0 15px #ff0040,
+            0 0 20px #ff0040;
+    }
+
+    /* Contenedor principal */
+    .container {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Texto principal */
+    .main-text {
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 900;
+        text-align: center;
+        margin: 20px 0;
+        opacity: 0;
+        transform: translateY(50px);
+        animation: slideInGlow 2s ease-out forwards;
+    }
+
+    @keyframes slideInGlow {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Texto de terminal */
+    .terminal-text {
+        font-size: clamp(1rem, 2.5vw, 1.8rem);
+        margin: 10px 0;
+        opacity: 0;
+        border-right: 2px solid #00ff41;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+    /* Efecto de escritura */
+    .typewriter {
+        animation: typing 2s steps(40) forwards, blink 1s infinite;
+    }
+
+    @keyframes typing {
+        from { width: 0; opacity: 1; }
+        to { width: 100%; opacity: 1; }
+    }
+
+    @keyframes blink {
+        50% { border-color: transparent; }
+    }
+
+    /* Pantalla de alerta */
+    .alert-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, #ff0040, #ff4060);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 10;
+    }
+
+    .alert-flash {
+        animation: alertFlash 0.3s infinite;
+    }
+
+    @keyframes alertFlash {
+        0%, 50% { opacity: 1; }
+        25%, 75% { opacity: 0.3; }
+    }
+
+    /* Contador */
+    .countdown {
+        font-size: clamp(4rem, 10vw, 8rem);
+        font-weight: 900;
+        color: #fff;
+        text-shadow: 0 0 30px #ff0040;
+        animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    /* Imágenes */
+    .warning-icon, .skull-icon {
+        width: clamp(80px, 15vw, 150px);
+        height: clamp(80px, 15vw, 150px);
+        filter: drop-shadow(0 0 20px #ff0040);
+        animation: shake 0.5s infinite;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+
+    /* Pantalla final */
+    .final-screen {
+        background: radial-gradient(circle, #000 0%, #1a0000 100%);
+        color: #ff0040;
+    }
+
+    /* Escanlines */
+    .scanlines {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            transparent 0%,
+            rgba(0, 255, 65, 0.03) 50%,
+            transparent 100%
+        );
+        background-size: 100% 4px;
+        animation: scanline 0.1s linear infinite;
+        pointer-events: none;
+        z-index: 1000;
+    }
+
+    @keyframes scanline {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(4px); }
+    }
+
+    /* Glitch effect */
+    .glitch {
+        animation: glitch 0.3s infinite;
+    }
+
+    @keyframes glitch {
+        0% { transform: translateX(0); }
+        20% { transform: translateX(-2px); }
+        40% { transform: translateX(2px); }
+        60% { transform: translateX(-2px); }
+        80% { transform: translateX(2px); }
+        100% { transform: translateX(0); }
+    }
+
+    /* HUD Elements */
+    .hud {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        font-size: 0.8rem;
+        color: #00ff41;
+        opacity: 0.7;
+        z-index: 100;
+    }
+
+    .progress-bar {
+        width: 300px;
+        height: 20px;
+        border: 1px solid #00ff41;
+        margin: 10px 0;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #00ff41, #40ff80);
+        width: 0;
+        transition: width 0.5s ease;
+        box-shadow: 0 0 10px #00ff41;
+    }
+
+    /* Audio controls ocultos */
+    .audio-hidden {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .main-text { font-size: 2rem; }
+        .terminal-text { font-size: 1rem; }
+        .countdown { font-size: 4rem; }
+        .hud { font-size: 0.6rem; right: 10px; top: 10px; }
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Efectos de fondo -->
+    <canvas class="matrix-rain"></canvas>
+    <div class="particles"></div>
+    <div class="scanlines"></div>
+
+```
+<!-- HUD -->
+<div class="hud">
+    <div>SISTEMA: STARLINK-7X9</div>
+    <div>IP: 192.168.█.█</div>
+    <div>ESTADO: <span id="status">CONECTANDO</span></div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+    </div>
+</div>
+
+<!-- Contenedor principal -->
+<div class="container" id="mainContainer">
+    <h1 class="main-text neon-glow">⚡ STARLINK SYSTEM ACCESS ⚡</h1>
+    <div id="terminal"></div>
+</div>
+
+<!-- Pantalla de alerta -->
+<div class="alert-screen" id="alertScreen">
+    <div class="warning-icon">⚠️</div>
+    <h1 class="main-text danger-glow">SISTEMA COMPROMETIDO</h1>
+    <div class="skull-icon">💀</div>
+</div>
+
+<!-- Audio elements -->
+<audio class="audio-hidden" id="welcomeSound" preload="auto">
+    <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBS13yO/eizEIHWK95+OZURE" loop></source>
+</audio>
+
+<audio class="audio-hidden" id="typeSound" preload="auto">
+    <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj" volume="0.3"></source>
+</audio>
+
+<script>
+    // Variables globales
+    let currentPhase = 0;
+    const phases = [
+        { message: "🔐 Iniciando protocolo de acceso...", delay: 2000 },
+        { message: "🛰️ Conectando con satélites Starlink...", delay: 3000 },
+        { message: "🔍 Escaneando arquitectura del sistema...", delay: 2500 },
+        { message: "⚡ Bypass de firewall detectado...", delay: 2000 },
+        { message: "🎯 Vulnerabilidad crítica encontrada...", delay: 3000 },
+        { message: "💻 Ejecutando exploit...", delay: 2500 },
+        { message: "📊 Descargando base de datos...", delay: 3000 },
+        { message: "🔓 ACCESO ROOT OBTENIDO", delay: 2000 },
+        { message: "⚠️ SISTEMA COMPLETAMENTE COMPROMETIDO", delay: 1000 }
+    ];
+
+    // Crear efecto Matrix Rain
+    function createMatrixRain() {
+        const canvas = document.querySelector('.matrix-rain');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const letters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ¡¿€₹¥£$@#%^&*()";
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+        
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00ff41';
+            ctx.font = fontSize + 'px monospace';
+            
+            drops.forEach((y, index) => {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                const x = index * fontSize;
+                ctx.fillText(text, x, y * fontSize);
+                
+                if (y * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[index] = 0;
+                }
+                drops[index]++;
+            });
+        }
+        
+        setInterval(draw, 33);
+    }
+
+    // Crear partículas flotantes
+    function createParticles() {
+        const particlesContainer = document.querySelector('.particles');
+        
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 4 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    }
+
+    // Efecto de escritura tipo terminal
+    function typeWriter(element, text, speed = 50) {
+        return new Promise((resolve) => {
+            let i = 0;
+            element.style.opacity = '1';
+            element.style.borderRight = '2px solid #00ff41';
+            
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    // Reproducir sonido de tecla (simulado)
+                    playTypeSound();
+                    i++;
+                } else {
+                    clearInterval(timer);
+                    setTimeout(() => {
+                        element.style.borderRight = 'none';
+                        resolve();
+                    }, 500);
+                }
+            }, speed);
+        });
+    }
+
+    // Simular sonido de tecla
+    function playTypeSound() {
+        // Crear un tono corto para simular el sonido de tecla
+        if (typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined') {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+    }
+
+    // Actualizar HUD
+    function updateHUD(status, progress) {
+        document.getElementById('status').textContent = status;
+        document.getElementById('progress').style.width = progress + '%';
+    }
+
+    // Ejecutar fase del hack
+    async function executePhase(phaseIndex) {
+        if (phaseIndex >= phases.length) {
+            startAlertSequence();
+            return;
+        }
+
+        const phase = phases[phaseIndex];
+        const terminal = document.getElementById('terminal');
+        
+        // Crear elemento de texto
+        const textElement = document.createElement('div');
+        textElement.className = 'terminal-text neon-glow';
+        terminal.appendChild(textElement);
+
+        // Actualizar HUD
+        const progress = ((phaseIndex + 1) / phases.length) * 100;
+        updateHUD(phaseIndex < 4 ? 'INFILTRANDO' : 'COMPROMETIDO', progress);
+
+        // Escribir mensaje
+        await typeWriter(textElement, phase.message);
+        
+        // Continuar con la siguiente fase
+        setTimeout(() => executePhase(phaseIndex + 1), phase.delay);
+    }
+
+    // Secuencia de alerta
+    function startAlertSequence() {
+        const mainContainer = document.getElementById('mainContainer');
+        const alertScreen = document.getElementById('alertScreen');
+        
+        // Cambiar a pantalla roja
+        mainContainer.style.display = 'none';
+        alertScreen.style.display = 'flex';
+        document.body.style.background = 'linear-gradient(45deg, #ff0040, #ff6060)';
+        
+        // Efecto de flash
+        alertScreen.classList.add('alert-flash');
+        
+        // Actualizar HUD
+        updateHUD('ALERTA CRÍTICA', 100);
+
+        // Reproducir sonido de alerta (simulado)
+        playAlertSound();
+        
+        setTimeout(showCountdown, 3000);
+    }
+
+    // Reproducir sonido de alerta
+    function playAlertSound() {
+        if (typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined') {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // Crear patrón de sirena
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+                    oscillator.frequency.exponentialRampToValueAtTime(800, audioContext.currentTime + 0.5);
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 1);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 1);
+                }, i * 1000);
+            }
+        }
+    }
+
+    // Mostrar cuenta regresiva
+    function showCountdown() {
+        const alertScreen = document.getElementById('alertScreen');
+        alertScreen.innerHTML = `
+            <h1 class="main-text danger-glow glitch">🚨 SISTEMA DESTRUYÉNDOSE 🚨</h1>
+            <div class="countdown" id="countdownTimer">10</div>
+            <p class="terminal-text danger-glow">Todos los datos serán eliminados...</p>
+        `;
+        
+        let count = 10;
+        const timer = setInterval(() => {
+            count--;
+            document.getElementById('countdownTimer').textContent = count;
+            
+            // Sonido de beep
+            playBeep();
+            
+            if (count <= 0) {
+                clearInterval(timer);
+                showFinalMessage();
+            }
+        }, 1000);
+    }
+
+    // Reproducir beep
+    function playBeep() {
+        if (typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined') {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(1000, audioContext.currentTime);
+            gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.2);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+    }
+
+    // Mensaje final
+    function showFinalMessage() {
+        document.body.className = 'final-screen';
+        document.body.innerHTML = `
+            <div class="scanlines"></div>
+            <div class="container">
+                <h1 class="main-text danger-glow glitch">💀 SISTEMA ANIQUILADO 💀</h1>
+                <div class="terminal-text danger-glow" style="opacity: 1; margin-top: 40px;">
+                    <p>🏴‍☠️ Has sido hackeado por un profesional</p>
+                    <p>📡 Todos los satélites Starlink están bajo mi control</p>
+                    <p>🌐 La comunicación global ha sido interceptada</p>
+                    <p style="margin-top: 40px; font-size: 1.2em;">
+                        ¿Creíste que era real? 😄<br>
+                        <span style="color: #00ff41;">Solo era una demostración</span><br>
+                        <small style="opacity: 0.7;">Desarrollado con fines educativos</small>
+                    </p>
+                </div>
+            </div>
+        `;
+
+        // Redirigir después de un tiempo
+        setTimeout(() => {
+            if (confirm('¿Quieres volver a ejecutar la simulación?')) {
+                location.reload();
+            } else {
+                document.body.innerHTML = '<div style="display: flex; justify-content: center; align-items: center; height: 100vh; font-size: 2rem; color: #00ff41;">¡Gracias por probar la demo! 🚀</div>';
+            }
+        }, 10000);
+    }
+
+    // Inicialización
+    function init() {
+        createMatrixRain();
+        createParticles();
+        
+        // Iniciar secuencia después de 3 segundos
+        setTimeout(() => executePhase(0), 3000);
+        
+        // Efectos de sonido de bienvenida
+        setTimeout(playWelcomeSound, 1000);
+    }
+
+    // Sonido de bienvenida
+    function playWelcomeSound() {
+        if (typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined') {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(220, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(440, audioContext.currentTime + 1);
+            oscillator.frequency.exponentialRampToValueAtTime(330, audioContext.currentTime + 2);
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 2);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 2);
+        }
+    }
+
+    // Manejar redimensionamiento
+    window.addEventListener('resize', () => {
+        const canvas = document.querySelector('.matrix-rain');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+    // Iniciar cuando se cargue la página
+    window.addEventListener('load', init);
+
+    // Permitir click para acelerar (desarrollo)
+    document.addEventListener('click', (e) => {
+        if (e.shiftKey) {
+            // Shift+Click para acelerar la demo
+            const allTimeouts = window.setTimeout(() => {}, 0);
+            for (let i = 0; i < allTimeouts; i++) {
+                window.clearTimeout(i);
+            }
+            showFinalMessage();
+        }
+    });
+</script>
+```
+
+</body>
+</html>
